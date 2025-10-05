@@ -1,4 +1,3 @@
-
 # Kiwi template
 
 <p align="center">
@@ -9,13 +8,20 @@
 
 ## Overview
 
-A brief description of the project, its purpose, and main features. Explain what problem it solves and who should use it.
+Kiwi is a minimal, ready-to-use project scaffolding template designed to accelerate the setup of new Node.js applications. It provides a clean, organized structure with essential configuration, scripts, and documentation to help you start building robust projects quickly. Ideal for developers who want a solid foundation without unnecessary complexity, Kiwi is easy to customise and extend for a wide range of use cases.
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- TypeScript support out of the box.
+- Automated code quality with ESLint, Prettier, and Husky.
+- Built-in npm security best practices.
+- Integrated API documentation via Swagger.
+- Admin dashboard powered by AdminJS.
+- Fast development with hot reload using tsx.
+- Scalable process management with PM2.
+- IaC with AWS.
+- Load testing scripts.
+- Wide rang of docuemntation that every production application needs.
 
 ## Getting Started
 
@@ -27,7 +33,9 @@ A brief description of the project, its purpose, and main features. Explain what
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/your-project.git
+git clone https://github.com/yusuf963/kiwi.git # or
+git clone git@github.com:yusuf963/kiwi.git # recommended
+
 cd your-project
 npm install
 ```

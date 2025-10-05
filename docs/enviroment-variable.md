@@ -1,0 +1,3 @@
+.env
+dotEnv
+envConfig file

@@ -1,0 +1,23 @@
+{
+  "name": "load-tests",
+  "version": "1.0.0",
+  "description": "Load test simulations for Kiwi TCMS",
+  "main": "",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "./run.sh",
+    "distributed:upload": "./scripts/distributed/upload.sh",
+    "distributed:run": "./scripts/distributed/run.sh",
+    "distributed:hosts": "node ./scripts/distributed/cosmosConfigure.js",
+    "format": "prettier --loglevel warn --write '**/*.{js,md}'",
+    "format:check": "prettier --check '**/*.{js,md}'"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "artillery": "^2.0.4",
+    "prettier": "^2.8.8",
+    "request": "^2.88.2"
+  }
+}

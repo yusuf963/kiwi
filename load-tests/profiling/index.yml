@@ -1,0 +1,72 @@
+config:
+  phases:
+    - duration: 1200
+      arrivalRate: 40
+      rampTo: 440
+
+  environments:
+    sandbox:
+      target: 'url here'
+      tls:
+        rejectUnauthorized: false
+    edge:
+      target: 'url here'
+    app:
+      target: 'url here'
+
+  plugins:
+    metrics-by-endpoint:
+      useOnlyRequestNames: true
+      stripQueryString: true
+      ignoreUnnamedRequests: false
+      metricsPrefix: 'endpoint'
+
+    publish-metrics:
+      - type: cloudwatch
+        region: eu-west-1
+        namespace: load-testing
+        name: profiling
+        dimensions:
+          - name: configuration
+            value: 'single-endpoint'
+
+  payload:
+    - path: '../../variables/firewallToken.csv'
+      skipHeader: true
+      skipEmptyLines: true
+      fields:
+        - 'firewall_token'
+    - path: '../../variables/authTokens.csv'
+      skipHeader: true
+      skipEmptyLines: true
+      fields:
+        - 'atkn'
+        - 'id'
+        - 'idtkn'
+
+scenarios:
+  - name: 'app - signed in'
+    flow:
+      - get:
+          name: 'app'
+          url: '/my-app'
+          headers:
+            cookie: 'some_policy=111; some_language=en;'
+            x-request-from-uk: '1'
+            x-some-header: 'yes'
+            x-some-fire-firewall: '{{ firewall_token }}'
+            accept-language: 'en'
+            x-region: 'ne'
+            x-signed-in: 1
+            x-unique-id: '{{ $randomString(12) }}'
+    weight: 50
+  - name: 'app - signed out'
+    flow:
+      - get:
+          name: 'app'
+          url: '/my-app'
+          headers:
+            x-some-header: 'yes'
+            x-some-firewall: '{{ firewall_token }}'
+            x-unique-id: '{{ $randomNumber(100, 255) }}.{{ $randomNumber(100, 255) }}.{{ $randomNumber(100, 255) }}.{{ $randomNumber(100, 255) }}'
+    weight: 50
